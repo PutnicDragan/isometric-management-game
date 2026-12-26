@@ -1,6 +1,6 @@
 # Isometric Management Game
 
-A small isometric management game built with Phaser 4, TypeScript, and Vite. Construct houses, lumber camps, and farms on an 8×8 map, then balance resources and population across daily production cycles.
+A small isometric management game built with Phaser 4, TypeScript, Vite, and a lightweight ECS. Construct houses, lumber camps, and farms on an 8×8 map, then balance resources and population across daily production cycles.
 
 ## Development
 
@@ -25,8 +25,18 @@ Houses add residents and increase tax income. Lumber camps produce wood, farms p
 ## Automation
 
 - `npm run typecheck` checks TypeScript types.
-- `npm test` runs the game-engine and isometric-coordinate tests.
+- `npm test` runs the ECS, game-system, and isometric-coordinate tests.
 - `npm run build` creates a production build in `dist`.
 - `npm run check` runs all checks.
 
-The rules engine in `src/game/engine.ts` is independent of Phaser so game behavior can be tested deterministically.
+## Architecture
+
+The game uses a small dependency-free ECS:
+
+- `src/ecs/World.ts` provides entities, components, queries, events, and system lifecycle.
+- `src/game/components.ts` defines component contracts and keys.
+- `src/game/systems/` contains independent input, selection, construction, production, rendering, and UI systems.
+- `src/game/rendering/` contains Phaser drawing and UI views.
+- `src/scenes/GameScene.ts` only composes the world and systems.
+
+Game rules are event-driven and tested without Phaser so they can be changed independently of rendering.
